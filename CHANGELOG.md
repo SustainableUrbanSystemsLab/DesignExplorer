@@ -1,3 +1,9 @@
+## [3.1.2](https://github.com/SustainableUrbanSystemsLab/DesignExplorer/compare/v3.1.1...v3.1.2) (2027-01-02)
+
+### Bug Fixes
+
+* show images and 3D models for ZIPs and later datasets ([804f796](https://github.com/SustainableUrbanSystemsLab/DesignExplorer/commit/804f79615433acf9dd9a7723257833fc3f2b474c))
+
 ## [3.1.1](https://github.com/SustainableUrbanSystemsLab/DesignExplorer/compare/v3.1.0...v3.1.1) (2026-04-29)
 
 ### Bug Fixes
