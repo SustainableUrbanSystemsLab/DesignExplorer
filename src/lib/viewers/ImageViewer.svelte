@@ -7,7 +7,8 @@
 
   $effect(() => {
     const imgCols = dataset.imageColumns;
-    if (imgCols.length > 0 && !activeImageCol) {
+    // Also when another dataset, with other columns, was loaded.
+    if (imgCols.length > 0 && !imgCols.some((c) => c.originalName === activeImageCol)) {
       activeImageCol = imgCols[0].originalName;
     }
   });

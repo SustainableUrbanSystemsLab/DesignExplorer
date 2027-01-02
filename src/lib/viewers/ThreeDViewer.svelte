@@ -23,17 +23,18 @@
 
   $effect(() => {
     const cols = dataset.threeDColumns;
-    if (cols.length > 0 && !activeThreeDCol) {
+    // Also when another dataset, with other columns, was loaded.
+    if (cols.length > 0 && !cols.some((c) => c.originalName === activeThreeDCol)) {
       activeThreeDCol = cols[0].originalName;
     }
   });
 
-  let modelUrl = $derived.by(() => {
+  let modelPath = $derived.by(() => {
     if (!selection.highlighted || !activeThreeDCol) return '';
     const path = selection.highlighted[activeThreeDCol];
-    if (typeof path !== 'string' || !path) return '';
-    return dataset.resolveAssetUrl(path);
+    return typeof path === 'string' ? path : '';
   });
+  let modelUrl = $derived(dataset.resolveAssetUrl(modelPath));
 
   onMount(() => {
     initScene();
@@ -102,7 +103,7 @@
     renderer?.render(scene, camera);
   }
 
-  async function loadModel(url: string) {
+  async function loadModel(url: string, path: string) {
     // Remove previous model
     if (currentModel) {
       scene.remove(currentModel);
@@ -111,7 +112,8 @@
 
     if (!url) return;
 
-    const format = detectModelFormat(url);
+    // The path, not the URL: files from a ZIP have blob: URLs without an extension.
+    const format = detectModelFormat(path);
 
     try {
       let object: THREE.Object3D;
@@ -173,7 +175,7 @@
 
   // React to model URL changes
   $effect(() => {
-    loadModel(modelUrl);
+    loadModel(modelUrl, modelPath);
   });
 </script>
 
